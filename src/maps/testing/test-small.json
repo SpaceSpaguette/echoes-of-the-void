@@ -1,0 +1,69 @@
+{
+    "rooms":{
+        "C-0":{
+            "name":"Control-Room",
+            "type":"room-control"
+        },
+        "C-1":{
+            "name":"Checkpoint-HCZ-1",
+            "type":"checkpoint"
+        },
+        "C-2":{
+            "name":"Checkpoint-HCZ-2",
+            "type":"checkpoint"
+        },
+        "R-1":{
+            "name":"049-Containment",
+            "type":"containment-049"
+        },
+        "R-2":{
+            "name":"Break-room",
+            "type":"room-break"
+        },
+        "R-3":{
+            "name":"096-Containment",
+            "type":"containment-096"
+        },
+        "M-1":{
+            "name":"Maintenance-Room-2",
+            "type":"room-maintenance"
+        }
+    },
+    "doors":{
+        "B-1": {
+            "connects":["C-0","C-1"],
+            "status":"C",
+            "type":"bulkhead"
+        },
+        "B-2": {
+            "connects":["C-0","C-2"],
+            "status":"C",
+            "type":"bulkhead"
+        },
+        "D-1": {
+            "connects":["C-1","R-1"],
+            "status":"O",
+            "type":"door"
+        },
+        "D-2": {
+            "connects":["C-1","R-2"],
+            "status":"O",
+            "type":"door"
+        },
+        "D-3": {
+            "connects":["R-2","R-3"],
+            "status":"O",
+            "type":"door"
+        },
+        "D-4": {
+            "connects":["C-2","R-3"],
+            "status":"O",
+            "type":"door"
+        },
+        "D-5": {
+            "connects":["C-2","M-1"],
+            "status":"O",
+            "type":"door"
+        }
+    }
+}
