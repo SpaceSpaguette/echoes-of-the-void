@@ -1,15 +1,25 @@
 {
   "name": "echoes-of-the-void",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
+    "start": "node src/main.ts",
+    "dev": "node --watch src/main.ts",
+    "check": "tsc --noEmit"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/spacespaguette/echoes-of-the-void.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/spacespaguette/echoes-of-the-void/issues"
+  },
+  "homepage": "https://github.com/spacespaguette/echoes-of-the-void#readme",
   "devDependencies": {
-    "typescript": "~7.0.2",
-    "vite": "^8.3.6"
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
   }
 }
