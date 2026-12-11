@@ -13,7 +13,8 @@ export interface Door {
     minLevel?: number,
     health?: number,
     cycleTime?: number,
-    healthRegen?: number
+    healthRegen?: number,
+    lockUntilTick?: number
 }
 
 export type Rooms = Record<string, Room>;
@@ -37,7 +38,13 @@ export interface CommandDefinition {
     description: string,
     validActions?: string[],
     defaultAction?: string,
+    allowChaining?: boolean,
     execute: (cmd: QueuedCommand) => void
+}
+
+export interface LockQueueEntry {
+    doorId: string,
+    unlockAtTick: number
 }
 
 export interface SimState {
@@ -46,5 +53,16 @@ export interface SimState {
     doors: Doors,
     commandQueue: QueuedCommand[],
     eventLog: LogEntry[],
-    cliLockTicks: number
+    cliLockTicks: number,
+    lockTokens: number,
+    maxLockTokens: number,
+    lockDurationTicks: number,
+    lockRenewTicks: number,
+    lockQueue: LockQueueEntry[],
+    tokenRenewQueue: number[]
+}
+export interface Returns {
+    ok: boolean,
+    msg: string
+    level: "info" | "warn" | "error"
 }

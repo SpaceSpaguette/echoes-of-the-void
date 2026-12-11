@@ -66,6 +66,12 @@ export function create_sim_state(filePath: string): SimState {
         doors,
         commandQueue: [],
         eventLog: [],
-        cliLockTicks: 0
+        cliLockTicks: 0,
+        lockTokens: 2,
+        maxLockTokens: 2,
+        lockDurationTicks: 150,
+        lockRenewTicks: 200,
+        lockQueue: [],
+        tokenRenewQueue: []
     };
 }

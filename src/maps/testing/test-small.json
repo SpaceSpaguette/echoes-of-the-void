@@ -1,111 +1,49 @@
 {
     "rooms": {
-        "C-0": {
-            "name": "Control-Room",
-            "type": "room-control",
-            "pos": [1, 1]
-        },
-        "C-1": {
-            "name": "Checkpoint-HCZ-1",
-            "type": "checkpoint",
-            "pos": [1, 0]
-        },
-        "C-2": {
-            "name": "Checkpoint-HCZ-2",
-            "type": "checkpoint",
-            "pos": [1, 2]
-        },
-        "C-3": {
-            "name": "Checkpoint-HCZ-3",
-            "type": "checkpoint",
-            "pos": [0, 1]
-        },
-        "C-4": {
-            "name": "Checkpoint-HCZ-4",
-            "type": "checkpoint",
-            "pos": [2, 1]
-        },
-        "R-1": {
-            "name": "049-Containment",
-            "type": "containment-049",
-            "pos": [0, 0]
-        },
-        "R-2": {
-            "name": "Break-room",
-            "type": "room-break",
-            "pos": [2, 0]
-        },
-        "R-3": {
-            "name": "096-Containment",
-            "type": "containment-096",
-            "pos": [2, 2]
-        },
-        "M-1": {
-            "name": "Maintenance-Room-2",
-            "type": "room-maintenance",
-            "pos": [0, 2]
-        }
+        "C0": { "name": "Control-Room",      "type": "room-control",     "pos": [2, 1] },
+        "C1": { "name": "Checkpoint-North",  "type": "checkpoint",       "pos": [2, 0] },
+        "C2": { "name": "Checkpoint-South",  "type": "checkpoint",       "pos": [2, 2] },
+        "C3": { "name": "Checkpoint-West",   "type": "checkpoint",       "pos": [1, 1] },
+        "C4": { "name": "Checkpoint-East",   "type": "checkpoint",       "pos": [3, 1] },
+
+        "R1": { "name": "049-Containment",   "type": "containment-049",  "pos": [0, 0] },
+        "H1": { "name": "Hallway-NW",        "type": "hallway",          "pos": [1, 0] },
+        "H2": { "name": "Hallway-NE",        "type": "hallway",          "pos": [3, 0] },
+        "R2": { "name": "Break-Room",        "type": "room-break",       "pos": [4, 0] },
+
+        "A1": { "name": "Security-Armory",   "type": "armory",           "pos": [0, 1] },
+        "E1": { "name": "Evac-Bunker-1",     "type": "bunker",           "pos": [4, 1] },
+
+        "M1": { "name": "Maintenance-Bay",   "type": "room-maintenance", "pos": [0, 2] },
+        "H3": { "name": "Hallway-SW",        "type": "hallway",          "pos": [1, 2] },
+        "H4": { "name": "Hallway-SE",        "type": "hallway",          "pos": [3, 2] },
+        "R3": { "name": "096-Containment",   "type": "containment-096",  "pos": [4, 2] }
     },
     "doors": {
-        "B-1": {
-            "connects": ["C-0", "C-1"],
-            "status": "C",
-            "type": "bulkhead"
-        },
-        "B-2": {
-            "connects": ["C-0", "C-2"],
-            "status": "C",
-            "type": "bulkhead"
-        },
-        "B-3": {
-            "connects": ["C-0", "C-3"],
-            "status": "C",
-            "type": "bulkhead"
-        },
-        "B-4": {
-            "connects": ["C-0", "C-4"],
-            "status": "C",
-            "type": "bulkhead"
-        },
-        "D-1": {
-            "connects": ["C-1", "R-1"],
-            "status": "O",
-            "type": "door"
-        },
-        "D-2": {
-            "connects": ["C-1", "R-2"],
-            "status": "O",
-            "type": "door"
-        },
-        "D-3": {
-            "connects": ["R-2", "C-4"],
-            "status": "O",
-            "type": "door"
-        },
-        "D-4": {
-            "connects": ["C-4", "R-3"],
-            "status": "O",
-            "type": "door"
-        },
-        "D-5": {
-            "connects": ["R-3", "C-2"],
-            "status": "O",
-            "type": "door"
-        },
-        "D-6": {
-            "connects": ["C-2", "M-1"],
-            "status": "O",
-            "type": "door"
-        },
-        "D-7": {
-            "connects": ["M-1", "C-3"],
-            "status": "O",
-            "type": "door"
-        },
-        "D-8": {
-            "connects": ["C-3", "R-1"],
-            "status": "O",
-            "type": "door"
-        }
+        "B1":  { "connects": ["C0", "C1"], "status": "C", "type": "bulkhead" },
+        "B2":  { "connects": ["C0", "C2"], "status": "C", "type": "bulkhead" },
+        "B3":  { "connects": ["C0", "C3"], "status": "C", "type": "bulkhead" },
+        "B4":  { "connects": ["C0", "C4"], "status": "C", "type": "bulkhead" },
+
+        "D1":  { "connects": ["R1", "H1"], "status": "O", "type": "door" },
+        "D2":  { "connects": ["H1", "C1"], "status": "O", "type": "door" },
+        "D3":  { "connects": ["C1", "H2"], "status": "O", "type": "door" },
+        "D4":  { "connects": ["H2", "R2"], "status": "O", "type": "door" },
+
+        "D5":  { "connects": ["R2", "E1"], "status": "O", "type": "door" },
+        "D6":  { "connects": ["C4", "E1"], "status": "O", "type": "door" },
+        "D7":  { "connects": ["E1", "R3"], "status": "O", "type": "door" },
+
+        "D8":  { "connects": ["R3", "H4"], "status": "O", "type": "door" },
+        "D9":  { "connects": ["H4", "C2"], "status": "O", "type": "door" },
+        "D10": { "connects": ["C2", "H3"], "status": "O", "type": "door" },
+        "D11": { "connects": ["H3", "M1"], "status": "O", "type": "door" },
+
+        "D12": { "connects": ["M1", "A1"], "status": "O", "type": "door" },
+        "D13": { "connects": ["A1", "C3"], "status": "O", "type": "door" },
+        "D14": { "connects": ["A1", "R1"], "status": "O", "type": "door" },
+
+        "D15": { "connects": ["H1", "C3"], "status": "O", "type": "door" },
+        "D16": { "connects": ["H4", "C4"], "status": "O", "type": "door" }
     }
 }

@@ -1,5 +1,5 @@
 import { state } from "./state.ts"
-import { ToogleDoor } from "../scripts/commands.ts";
+import { ToggleDoor } from "../scripts/commands.ts";
 // Add your tests here
 export function run_tests() {
     console.log("Tick:", state.tick);
@@ -9,7 +9,7 @@ export function run_tests() {
 
 export function DoorToogleTest(id: string) {
     ShowDoorState(id)
-    ToogleDoor(id)
+    ToggleDoor(id)
     ShowDoorState(id)
 }
 export function ShowDoorState(id: string) {

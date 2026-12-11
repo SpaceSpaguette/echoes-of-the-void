@@ -1,12 +1,23 @@
 import * as readline from "node:readline";
-import { build_map_string } from "./map-view.ts";
+import { build_map_string, C } from "./map-view.ts";
 import { parse_command } from "./parser.ts";
 import { set_log_handler, set_slow_tick_handler, start_sim, stop_sim } from "./sim.ts";
 import type { LogEntry } from "./types.ts";
 
 const MAX_LOG_LINES = 5;
 
-// Starts the interactive dev terminal frontend (map + log box + live CLI input)
+function format_log(entry: LogEntry): string {
+    const tickTag = `${C.dim}[T${entry.tick}]${C.reset}`;
+    if (entry.level === "error") {
+        return `${tickTag} ${C.brightRed}[ERROR]${C.reset} ${C.red}${entry.message}${C.reset}`;
+    }
+    if (entry.level === "warn") {
+        return `${tickTag} ${C.yellow}[WARN]${C.reset}  ${C.yellow}${entry.message}${C.reset}`;
+    }
+    return `${tickTag} ${C.green}[INFO]${C.reset}  ${entry.message}`;
+}
+
+// Starts the interactive dev terminal frontend (map + token bar + colorized logs + live CLI)
 export function start_dev_cli() {
     const recentLogs: string[] = [];
     let lastFrameLines = 0;
@@ -14,13 +25,13 @@ export function start_dev_cli() {
     const rl = readline.createInterface({
         input: process.stdin,
         output: process.stdout,
-        prompt: "> "
+        prompt: `${C.brightCyan}> ${C.reset}`
     });
 
     function redraw_screen() {
         const mapLines = build_map_string().split("\n");
         const logLines = [
-            "--- LOG ---",
+            `${C.dim}─────────────────────────── LOG ───────────────────────────${C.reset}`,
             ...Array.from({ length: MAX_LOG_LINES }, (_, i) => recentLogs[i] ?? "")
         ];
         const allLines = [...mapLines, "", ...logLines];
@@ -39,8 +50,7 @@ export function start_dev_cli() {
     // Instant log updates (100ms fast path)
     set_log_handler((entries: LogEntry[]) => {
         for (const entry of entries) {
-            const tag = entry.level.toUpperCase();
-            recentLogs.push(`[T${entry.tick}] [${tag}] ${entry.message}`);
+            recentLogs.push(format_log(entry));
             if (recentLogs.length > MAX_LOG_LINES) {
                 recentLogs.shift();
             }
@@ -48,7 +58,7 @@ export function start_dev_cli() {
         redraw_screen();
     });
 
-    // Slow map updates (1500ms slow path)
+    // Slow map & token countdown updates (1500ms slow path)
     set_slow_tick_handler(() => {
         redraw_screen();
     });

@@ -2,7 +2,7 @@ import { state } from "./state.ts";
 import { commandRegistry, push_log } from "./commands.ts";
 import type { QueuedCommand } from "./types.ts";
 
-// Parses raw user input (from CLI or future GUI) and pushes it onto state.commandQueue
+// Parses raw user input (action-first: e.g. "door toggle d1 d2") and queues it
 export function parse_command(rawInput: string): boolean {
     const trimmed = rawInput.trim();
     if (!trimmed) return false;
@@ -27,17 +27,23 @@ export function parse_command(rawInput: string): boolean {
     let action: string | undefined = def.defaultAction;
     let targetTokens = rest;
 
-    // If the command supports trailing actions (e.g. "door d-1 d-2 toggle"), check the last token
+    // Action-first: check if the first token after the command is a valid action
     if (def.validActions && rest.length > 0) {
-        const lastLower = rest[rest.length - 1].toLowerCase();
-        if (def.validActions.includes(lastLower)) {
-            action = lastLower;
-            targetTokens = rest.slice(0, -1);
+        const firstLower = rest[0].toLowerCase();
+        if (def.validActions.includes(firstLower)) {
+            action = firstLower;
+            targetTokens = rest.slice(1);
         }
     }
 
-    // Normalize all chained target IDs to uppercase (e.g. "d-1" -> "D-1")
-    const targets = targetTokens.map(t => t.toUpperCase());
+    // Expand ranges (e.g. "d1-5" -> ["D1", "D2", "D3", "D4", "D5"]) and uppercase all targets
+    const targets = getListFromRanges(targetTokens.map(t => t.toUpperCase()));
+
+    // Enforce single-target commands in one place (DRY)
+    if (def.allowChaining === false && targets.length > 1) {
+        push_log(`Command "${commandName}" only accepts a single target.`, "warn");
+        return false;
+    }
 
     const queued: QueuedCommand = {
         command: commandName,
@@ -49,4 +55,24 @@ export function parse_command(rawInput: string): boolean {
     state.commandQueue.push(queued);
     return true;
 }
+export function getListFromRanges(tokens: string[]) {
+    const expanded: string[] = [];
 
+    for (const item of tokens) {
+        if (item.includes("-")) {
+            const [start, end] = item.split("-");
+            const prefix = start[0];              // "D", "B", "R", etc.
+            const startNum = parseInt(start.slice(1));
+            const endNum = parseInt(end);
+
+            if (!isNaN(startNum) && !isNaN(endNum)) {
+                for (let i = startNum; i <= endNum; i++) {
+                    expanded.push(`${prefix}${i}`);
+                }
+                continue;
+            }
+        }
+        expanded.push(item);
+    }
+    return expanded;
+}
